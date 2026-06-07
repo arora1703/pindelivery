@@ -1,0 +1,48 @@
+{
+  "name": "pindeliver",
+  "private": true,
+  "scripts": {
+    "build": "remix vite:build",
+    "dev": "shopify app dev",
+    "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint .",
+    "setup": "prisma generate && prisma migrate deploy",
+    "config:link": "shopify app config link",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy",
+    "shopify": "shopify",
+    "info": "shopify app info",
+    "prisma": "prisma",
+    "graphql-codegen": "graphql-codegen"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.13.0",
+    "@remix-run/node": "^2.9.2",
+    "@remix-run/react": "^2.9.2",
+    "@remix-run/serve": "^2.9.2",
+    "@shopify/app-bridge-react": "^4.1.6",
+    "@shopify/polaris": "^13.0.0",
+    "@shopify/shopify-app-remix": "^3.2.0",
+    "@shopify/shopify-app-session-storage-prisma": "^5.0.5",
+    "crypto-js": "^4.2.0",
+    "isbot": "^5.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@remix-run/dev": "^2.9.2",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.2.5",
+    "prisma": "^5.13.0",
+    "vite": "^5.2.0",
+    "vite-tsconfig-paths": "^5.0.1",
+    "@shopify/api-codegen-preset": "^1.1.1"
+  },
+  "workspaces": [
+    "extensions/*"
+  ],
+  "engines": {
+    "node": ">=18.20.0"
+  }
+}
+

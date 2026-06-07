@@ -1,0 +1,8 @@
+api_version = "2024-04"
+
+[[extensions]]
+type = "theme"
+name = "PinDeliver Pincode Widget"
+handle = "pincode-widget"
+
+

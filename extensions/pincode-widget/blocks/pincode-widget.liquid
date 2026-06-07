@@ -1,0 +1,48 @@
+{% comment %}
+  PinDeliver Pincode Widget Block
+  Merchants drag-and-drop this onto their product page template in the theme editor.
+{% endcomment %}
+
+<div
+  class="pindeliver-widget"
+  data-shop="{{ shop.permanent_domain }}"
+  data-product-id="{{ product.id }}"
+>
+  <div class="pindeliver-inner">
+    <label class="pindeliver-label" for="pindeliver-pincode-{{ block.id }}">
+      Check Delivery
+    </label>
+    <div class="pindeliver-input-row">
+      <input
+        id="pindeliver-pincode-{{ block.id }}"
+        class="pindeliver-input"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+        maxlength="6"
+        placeholder="Enter 6-digit pincode"
+        aria-label="Enter pincode to check delivery"
+      />
+      <button class="pindeliver-btn" type="button" aria-label="Check delivery">
+        Check
+      </button>
+    </div>
+    <div class="pindeliver-result" role="status" aria-live="polite"></div>
+    <div class="pindeliver-badge" style="display:none;">
+      <a href="https://apps.shopify.com/pindeliver" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:#aaa;text-decoration:none;">
+        Powered by PinDeliver
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'pincode-widget.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "PinDeliver Widget",
+  "target": "section",
+  "settings": []
+}
+{% endschema %}
+

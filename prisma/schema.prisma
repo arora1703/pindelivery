@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+}
+
+model Shop {
+  id          Int      @id @default(autoincrement())
+  shopDomain  String   @unique
+  plan        String   @default("free")
+  accessToken String
+  installedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  deliverySettings DeliverySettings?
+  designSettings   DesignSettings?
+  checkUsages      CheckUsage[]
+  billings         Billing[]
+}
+
+model DeliverySettings {
+  id              Int      @id @default(autoincrement())
+  shopId          Int      @unique
+  shop            Shop     @relation(fields: [shopId], references: [id])
+  partner         String   @default("default")
+  apiKey          String?
+  apiSecret       String?
+  pickupPincode   String?
+  defaultDays     Int      @default(5)
+  excludeSundays  Boolean  @default(false)
+  excludeHolidays Boolean  @default(false)
+  holidayList     Json?
+  fallbackDays    Int      @default(7)
+  deliveryMessage String   @default("Delivered by {date}")
+  fallbackMessage String   @default("Not serviceable in your area")
+  updatedAt       DateTime @updatedAt
+}
+
+model DesignSettings {
+  id           Int      @id @default(autoincrement())
+  shopId       Int      @unique
+  shop         Shop     @relation(fields: [shopId], references: [id])
+  textColor    String   @default("#333333")
+  buttonColor  String   @default("#008060")
+  bgColor      String   @default("#ffffff")
+  borderColor  String   @default("#d1d5db")
+  borderRadius Int      @default(4)
+  fontSize     Int      @default(14)
+  customCss    String?  @db.Text
+  showBadge    Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+}
+
+model CheckUsage {
+  id            Int      @id @default(autoincrement())
+  shopId        Int
+  shop          Shop     @relation(fields: [shopId], references: [id])
+  month         String
+  count         Int      @default(0)
+  overageBilled Boolean  @default(false)
+  updatedAt     DateTime @updatedAt
+
+  @@unique([shopId, month])
+}
+
+model Billing {
+  id        Int      @id @default(autoincrement())
+  shopId    Int
+  shop      Shop     @relation(fields: [shopId], references: [id])
+  chargeId  String
+  status    String
+  plan      String
+  amount    Float
+  createdAt DateTime @default(now())
+}
+
